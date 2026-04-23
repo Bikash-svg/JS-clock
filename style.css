@@ -1,0 +1,164 @@
+* {
+    margin: 0;          /* ✅ no unit needed for zero values */
+    padding: 0;         /* ✅ no unit needed for zero values */
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+html, body {
+    height: 100%;
+    width: 100%;
+    background-color: #111;
+    color: #fff;
+}
+
+:root {
+    --primary-color: #fff;
+    --secondary-color: #555;
+    --accent-color: #f00;
+
+    --clock-border-color: #fff;
+    --clock-bg-color-transparent: #22222200;
+    --clock-bg-hour-hand-color: #f00;
+    --clock-bg-minute-hand-color: #0f0;
+    --clock-bg-second-hand-color: #00f;
+
+    --clock-size: 30rem;
+    --digital-font-size: 6rem;
+}
+
+main {
+    height: 100%;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.page1 {
+    height: 100%;
+    width: 100%;
+    position: relative;
+}
+
+.page1 h1 {
+    text-align: center;
+    font-size: 5rem;
+    font-weight: 700;
+    padding: 20px;
+}
+
+.clock {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 2rem;
+    padding: 1rem;
+}
+
+.digitalClock #time {
+    font-size: var(--digital-font-size);
+    font-weight: 700;
+}
+
+.analog {
+    position: relative;
+    width: var(--clock-size);
+    height: var(--clock-size);
+    background-color: var(--clock-bg-color-transparent);
+    border-radius: 50%;
+    border: 15px solid var(--clock-border-color);
+    box-shadow:
+        0 0 0 4px rgba(0,0,0,0.1),
+        inset 0 0 0 3px #EFEFEF,
+        inset 0 0 10px black,
+        0 0 10px rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.clockFace {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform: translateX(-3px);
+}
+
+.hand {
+    width: 50%;
+    height: 6px;
+    background-color: var(--clock-bg-hour-hand-color);
+    position: absolute;
+    top: 50%;
+    transform-origin: 100%;
+    transform: rotate(90deg);
+    transition-timing-function: cubic-bezier(0, 3.11, 0.26, 0.99);
+}
+
+.secHand {
+    background-color: var(--clock-bg-second-hand-color);
+    width: 45%;
+    left: 5%;
+}
+
+.minHand {
+    background-color: var(--clock-bg-minute-hand-color);
+    width: 40%;
+    left: 10%;
+}
+
+.hourHand {
+    background-color: var(--clock-bg-hour-hand-color);
+    width: 30%;
+    left: 20%;
+}
+
+@media (max-width: 768px) {
+    :root {
+        --clock-size: 22rem;
+        --digital-font-size: 4.5rem;
+    }
+
+    .page1 h1 {
+        font-size: 3.5rem;
+    }
+
+    .clock {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+@media (max-width: 480px) {
+    :root {
+        --clock-size: 16rem;
+        --digital-font-size: 3rem;
+    }
+
+    .page1 h1 {
+        font-size: 2.5rem;
+        padding: 10px;
+    }
+
+    .analog {
+        border-width: 8px;
+    }
+
+    .hand {
+        height: 4px;
+    }
+}
+
+@media (max-width: 320px) {
+    :root {
+        --clock-size: 12rem;
+        --digital-font-size: 2.2rem;
+    }
+
+    .page1 h1 {
+        font-size: 1.8rem;
+    }
+}
